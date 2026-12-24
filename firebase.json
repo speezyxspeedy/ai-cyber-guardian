@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "ai-cyber-guardian-speezy",
     "public": "frontend/dist",
     "ignore": [
       "firebase.json",

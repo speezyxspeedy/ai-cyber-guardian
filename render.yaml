@@ -20,4 +20,4 @@ services:
       - key: GUARDIAN_ALLOW_CROSS_SITE
         value: "true"
       - key: GUARDIAN_ORIGINS
-        value: "https://ai-cyber-guardian-speezy.web.app,https://ai-cyber-guardian-speezy.firebaseapp.com,http://127.0.0.1:5173,http://localhost:5173"
+        value: "https://ai-cyber-guardian.web.app,https://ai-cyber-guardian.firebaseapp.com,http://127.0.0.1:5173,http://localhost:5173"

@@ -14,7 +14,7 @@ ARTIFACTS = Path(os.getenv("GUARDIAN_ARTIFACTS", "ml/artifacts"))
 MAX_BYTES = int(os.getenv("GUARDIAN_MAX_UPLOAD_MB", "12")) * 1024 * 1024
 MAX_ROWS = int(os.getenv("GUARDIAN_MAX_ROWS", "20000"))
 _default_origins = (
-    "https://ai-cyber-guardian-speezy.web.app,https://ai-cyber-guardian-speezy.firebaseapp.com,"
+    "https://ai-cyber-guardian.web.app,https://ai-cyber-guardian.firebaseapp.com,"
     "https://ai-cyber-guardian-u6u4.onrender.com,"
     "http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:5174,http://localhost:5174,"
     "http://127.0.0.1:5175,http://localhost:5175,http://127.0.0.1:8000,http://localhost:8000"

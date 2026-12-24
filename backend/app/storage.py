@@ -13,9 +13,18 @@ URL = os.getenv("GUARDIAN_DATABASE_URL", "sqlite:///./runtime/guardian.sqlite")
 ARTIFACTS = Path(os.getenv("GUARDIAN_ARTIFACTS", "ml/artifacts"))
 MAX_BYTES = int(os.getenv("GUARDIAN_MAX_UPLOAD_MB", "12")) * 1024 * 1024
 MAX_ROWS = int(os.getenv("GUARDIAN_MAX_ROWS", "20000"))
-ORIGINS = [o.strip() for o in os.getenv("GUARDIAN_ORIGINS", "http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:5174,http://localhost:5174,http://127.0.0.1:5175,http://localhost:5175,http://127.0.0.1:8000,http://localhost:8000").split(",") if o.strip()]
+_default_origins = (
+    "https://ai-cyber-guardian-speezy.web.app,https://ai-cyber-guardian-speezy.firebaseapp.com,"
+    "https://ai-cyber-guardian-u6u4.onrender.com,"
+    "http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:5174,http://localhost:5174,"
+    "http://127.0.0.1:5175,http://localhost:5175,http://127.0.0.1:8000,http://localhost:8000"
+)
+ORIGINS = [o.strip() for o in os.getenv("GUARDIAN_ORIGINS", _default_origins).split(",") if o.strip()]
+_render_url = os.getenv("RENDER_EXTERNAL_URL", "").strip().rstrip("/")
+if _render_url and _render_url not in ORIGINS:
+    ORIGINS.append(_render_url)
 HOSTS = [h.strip() for h in os.getenv("GUARDIAN_HOSTS", "127.0.0.1,localhost,[::1],*.onrender.com").split(",") if h.strip()]
-ALLOW_CROSS_SITE = os.getenv("GUARDIAN_ALLOW_CROSS_SITE", "").strip().lower() in {"1", "true", "yes"}
+ALLOW_CROSS_SITE = os.getenv("GUARDIAN_ALLOW_CROSS_SITE", os.getenv("RENDER", "")).strip().lower() in {"1", "true", "yes"}
 
 
 def now():

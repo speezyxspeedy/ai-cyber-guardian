@@ -44,6 +44,7 @@ function App(){
   useEffect(()=>{setMenu(false);window.scrollTo(0,0)},[location.pathname])
   useEffect(()=>{document.documentElement.dataset.appearance=config.data?.appearance??'midnight'},[config.data?.appearance])
   const isLocal=['127.0.0.1','localhost','::1'].includes(window.location.hostname)
+  const apiConnected=!health.error&&(stream||Boolean(health.data))
   return <Workspace.Provider value={{version,health:health.data,refresh}}><MotionConfig reducedMotion="user">
     <a className="skip" href="#main">Skip to content</a>
     <div className="shell">
@@ -58,7 +59,7 @@ function App(){
       <div className="body">
         <div className="topbar">
           <div className="breadcrumb"><button className="icon-button menu-toggle" onClick={()=>setMenu(true)} aria-label="Open navigation"><Menu size={20}/></button><Monitor size={15}/><span>Workspace</span><ChevronRight size={13}/><strong>{active?.label??'Workspace'}</strong></div>
-          <div className="top-actions"><span className="offline-label"><span className="status-dot online"/> {isLocal?'Offline environment':'Live SOC connected'}</span><Link className="icon-button" to="/settings" aria-label="System health" title="System health"><Cpu size={17}/></Link><a className="icon-button" href={docsUrl()} target="_blank" rel="noreferrer" aria-label="API documentation" title="API documentation"><BookOpen size={17}/></a></div>
+          <div className="top-actions"><span className="offline-label"><span className={'status-dot '+(apiConnected?'online':'')}/> {isLocal?'Offline environment':health.error?'API unreachable':apiConnected?'Live SOC connected':'Connecting to SOC'}</span><Link className="icon-button" to="/settings" aria-label="System health" title="System health"><Cpu size={17}/></Link><a className="icon-button" href={docsUrl()} target="_blank" rel="noreferrer" aria-label="API documentation" title="API documentation"><BookOpen size={17}/></a></div>
         </div>
         <main id="main" tabIndex={-1}><Routes>
           <Route path="/" element={<DashboardPage/>}/><Route path="/traffic" element={<Traffic/>}/><Route path="/lab" element={<Lab/>}/><Route path="/replay" element={<Replay/>}/>

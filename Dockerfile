@@ -13,6 +13,7 @@ RUN pip install --no-cache-dir -r requirements.lock
 COPY backend ./backend
 COPY ml/*.py ./ml/
 COPY ml/artifacts ./ml/artifacts
+COPY data/samples ./data/samples
 COPY --from=frontend /src/frontend/dist ./frontend/dist
 EXPOSE 8000
 CMD ["sh", "-c", "python -m uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

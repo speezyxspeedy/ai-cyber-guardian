@@ -43,21 +43,22 @@ function App(){
   },[health.refresh])
   useEffect(()=>{setMenu(false);window.scrollTo(0,0)},[location.pathname])
   useEffect(()=>{document.documentElement.dataset.appearance=config.data?.appearance??'midnight'},[config.data?.appearance])
+  const isLocal=['127.0.0.1','localhost','::1'].includes(window.location.hostname)
   return <Workspace.Provider value={{version,health:health.data,refresh}}><MotionConfig reducedMotion="user">
     <a className="skip" href="#main">Skip to content</a>
     <div className="shell">
       {menu&&<button className="scrim" onClick={()=>setMenu(false)} aria-label="Close navigation"/>}
       <aside className={'sidebar '+(menu?'open':'')}>
-        <Link className="brand" to="/"><span className="brand-logo"><Shield size={25}/><Activity className="brand-line" size={15}/></span><span><strong>AI CYBER<span className="brand-accent"> GUARDIAN</span></strong><small>SECURITY OPERATIONS</small></span></Link>
+        <Link className="brand" to="/"><span className="brand-logo"><Shield size={25}/><Activity className="brand-line" size={15}/></span><span><strong>AI CYBER<span className="brand-accent"> GUARDIAN</span></strong><small>INTRUSION DETECTION SOC</small></span></Link>
         <button className="icon-button close-menu" onClick={()=>setMenu(false)} aria-label="Close menu"><X size={20}/></button>
         <nav aria-label="Main navigation">{navigation.map(group=><div className="nav-group" key={group.name}><h2>{group.name}</h2>{group.links.map(({to,label,icon:Icon})=>
           <NavLink end={to==='/'} to={to} key={to}><Icon size={17}/><span>{label}</span></NavLink>)}</div>)}</nav>
-        <div className="sidebar-footer"><span className="system-glyph"><Radio size={16}/></span><div><b>Local workspace</b><small>{health.error?'API unavailable':stream?'API connected':'Connecting to API'}</small></div><span className={'status-dot '+(stream?'online':'')}/></div>
+        <div className="sidebar-footer"><span className="system-glyph"><Radio size={16}/></span><div><b>{isLocal?'Local workspace':'Cloud SOC workspace'}</b><small>{health.error?'API unavailable':stream?'API connected':'Connecting to API'}</small></div><span className={'status-dot '+(stream?'online':'')}/></div>
       </aside>
       <div className="body">
         <div className="topbar">
           <div className="breadcrumb"><button className="icon-button menu-toggle" onClick={()=>setMenu(true)} aria-label="Open navigation"><Menu size={20}/></button><Monitor size={15}/><span>Workspace</span><ChevronRight size={13}/><strong>{active?.label??'Workspace'}</strong></div>
-          <div className="top-actions"><span className="offline-label"><span className="status-dot online"/> Offline environment</span><Link className="icon-button" to="/settings" aria-label="System health" title="System health"><Cpu size={17}/></Link><a className="icon-button" href={docsUrl()} target="_blank" rel="noreferrer" aria-label="API documentation" title="API documentation"><BookOpen size={17}/></a></div>
+          <div className="top-actions"><span className="offline-label"><span className="status-dot online"/> {isLocal?'Offline environment':'Live SOC connected'}</span><Link className="icon-button" to="/settings" aria-label="System health" title="System health"><Cpu size={17}/></Link><a className="icon-button" href={docsUrl()} target="_blank" rel="noreferrer" aria-label="API documentation" title="API documentation"><BookOpen size={17}/></a></div>
         </div>
         <main id="main" tabIndex={-1}><Routes>
           <Route path="/" element={<DashboardPage/>}/><Route path="/traffic" element={<Traffic/>}/><Route path="/lab" element={<Lab/>}/><Route path="/replay" element={<Replay/>}/>

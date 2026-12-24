@@ -36,40 +36,63 @@ export function DashboardPage(){
       <HeroBanner3D reducedMotion={reducedMotion} pointer={pointer}/>
       <div className="hero-scrim" aria-hidden="true"/>
       <motion.div className="hero-content" initial={reducedMotion?false:{opacity:.8,y:6}} animate={{opacity:1,y:0}} transition={{duration:.28}}>
-        <span className="hero-eyebrow"><Radar size={15}/> SECURITY OPERATIONS CENTER</span>
+        <span className="hero-eyebrow"><Radar size={15}/> AI-POWERED NETWORK INTRUSION DETECTION</span>
         <h1>Command Center</h1>
-        <p>Monitor analyzed network flows, assess suspicious activity, and manage investigations from one workspace.</p>
-        <div className="controls"><ButtonLink to="/lab" primary><FileUp size={16}/> Analyze CSV</ButtonLink><ButtonLink to="/replay"><Radio size={16}/> Recorded Replay</ButtonLink></div>
-        <div className="hero-hud" aria-label="Workspace telemetry">
-          <div><small>Inference engine</small><strong>{model?.metadata?.version?'v'+model.metadata.version:'Awaiting bundle'}</strong></div>
-          <div><small>Feature schema</small><strong>{model?.metadata?.features.length?fmt(model.metadata.features.length)+' features':'Schema pending'}</strong></div>
-          <div><small>Defense posture</small><strong>Offline SOC</strong></div>
+        <p className="hero-lead">Detect, explain, and investigate cyberattacks inside recorded network traffic.</p>
+        <p>AI Cyber Guardian evaluates network-flow logs with a calibrated TensorFlow neural network across Benign traffic and 6 attack classes (DDoS, DoS, Botnet, Brute Force, Port Scan, Web Attack), scoring threat risk and surfacing Integrated Gradients feature explanations.</p>
+        <div className="controls">
+          <ButtonLink to="/lab" primary><FileUp size={16}/> Analyze CSV</ButtonLink>
+          <ButtonLink to="/replay"><Radio size={16}/> Recorded Replay</ButtonLink>
+          <Link className="text-link" to="/model">Explore AI Benchmarks <ArrowRight size={14}/></Link>
+        </div>
+        <div className="capability-pills" aria-label="Core capabilities">
+          <span>TensorFlow Deep Neural Network</span>
+          <span>7 Traffic Classifications</span>
+          <span>55 Flow Telemetry Features</span>
+          <span>Integrated Gradients XAI</span>
         </div>
       </motion.div>
       <div className="hero-status"><Badge value={model?.status??'Checking model'}/></div>
+      <div className="hero-hud" aria-label="Workspace telemetry">
+        <div><small>Inference Engine</small><strong>{model?.metadata?.version?'v'+model.metadata.version:'Awaiting bundle'}</strong></div>
+        <div><small>Input Schema</small><strong>{model?.metadata?.features.length?fmt(model.metadata.features.length)+' features':'Pending'}</strong></div>
+        <div><small>Detection Scope</small><strong>{model?.metadata?.classes.length?fmt(model.metadata.classes.length)+' classes':'7 classes'}</strong></div>
+      </div>
     </section>
+    <div className="section-group-head">
+      <h2>What This Platform Does &amp; How To Use It</h2>
+      <p>Follow these four stages to scan network-flow logs, inspect AI reasoning, and export audit reports</p>
+    </div>
     <section className="workflow-guide" aria-label="Workspace workflow guide">
       <div className="guide-card">
         <div>
-          <span className="guide-step">Step 1 · Input</span>
-          <strong>Upload & Validate Flow Data</strong>
-          <p>Drop a network-flow CSV in Detection Lab to verify all required columns and check feature drift before running AI scoring.</p>
+          <span className="guide-step">Step 1 · Ingest</span>
+          <strong>Upload or Load Sample CSV</strong>
+          <p>Validate 55 packet and timing features in Detection Lab (or load the built-in 500-flow sample in one click).</p>
         </div>
         <Link className="text-link" to="/lab">Open Detection Lab <ArrowRight size={14}/></Link>
       </div>
       <div className="guide-card">
         <div>
-          <span className="guide-step">Step 2 · Inspect</span>
-          <strong>Review Detections & AI Reasons</strong>
-          <p>Filter flagged traffic by risk or attack class and inspect Integrated Gradients feature attributions for every prediction.</p>
+          <span className="guide-step">Step 2 · Detect</span>
+          <strong>TensorFlow Threat Scoring</strong>
+          <p>Classify Benign vs. 6 cyberattack families, assign 0–100 threat risk, and flag uncertain predictions for review.</p>
         </div>
         <Link className="text-link" to="/traffic">View Traffic Monitor <ArrowRight size={14}/></Link>
       </div>
       <div className="guide-card">
         <div>
-          <span className="guide-step">Step 3 · Respond</span>
-          <strong>Manage Cases & Export Reports</strong>
-          <p>Open analyst investigations from flagged alerts, record notes, and generate downloadable PDF and CSV incident reports.</p>
+          <span className="guide-step">Step 3 · Explain</span>
+          <strong>Inspect Feature Drivers</strong>
+          <p>See exactly which packet lengths, flags, and inter-arrival times drove each prediction via Integrated Gradients.</p>
+        </div>
+        <Link className="text-link" to="/explain">Open Explainable AI <ArrowRight size={14}/></Link>
+      </div>
+      <div className="guide-card">
+        <div>
+          <span className="guide-step">Step 4 · Respond</span>
+          <strong>Investigate &amp; Export Reports</strong>
+          <p>Triage high-risk alerts into analyst cases, record review notes, and download structured PDF and CSV reports.</p>
         </div>
         <Link className="text-link" to="/reports">Open Incident Reports <ArrowRight size={14}/></Link>
       </div>

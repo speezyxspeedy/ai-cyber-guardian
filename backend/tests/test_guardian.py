@@ -58,6 +58,7 @@ def test_missing_model(local):
         assert client.post("/api/predict",json={"features":{"Flow Duration":20}}).status_code==503
         assert client.post("/api/reports",json={},headers={"Origin":"https://example.com"}).status_code==403
         assert client.post("/api/reports",json={},headers={"Origin":"http://localhost:5173","Sec-Fetch-Site":"cross-site"}).status_code==403
+        assert client.post("/api/datasets/sample").status_code==503
         assert client.get("/openapi.json").status_code==200
 
 

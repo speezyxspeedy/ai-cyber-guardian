@@ -181,6 +181,25 @@ async def upload_csv(request: Request, file: Annotated[UploadFile, File()]):
         return record.data(("rows",)) | {"valid":len(rows),"preview":rows[:5],"features":model.features}
 
 
+@api.post("/datasets/sample",status_code=201)
+async def upload_sample(request: Request):
+    model = ready(request)
+    sample = Path("data/samples/heldout.csv")
+    if not sample.is_file():
+        raise HTTPException(404,"Built-in sample CSV is not bundled in this environment.")
+    payload = await asyncio.to_thread(sample.read_bytes)
+    try:
+        name,rows,rejected,warnings,drift = await asyncio.to_thread(
+            parse_csv,"heldout.csv",payload,model.features,model.pipeline["reference"])
+    except (ValueError,csv.Error) as error:
+        raise HTTPException(422,str(error)) from error
+    with Session.begin() as db:
+        record = Upload(filename=name,rows=rows,rejected=rejected,warnings=warnings,drift=drift,feature_schema=model.features)
+        db.add(record)
+        db.flush()
+        return record.data(("rows",)) | {"valid":len(rows),"preview":rows[:5],"features":model.features}
+
+
 @api.delete("/datasets/{identity}",status_code=204)
 def delete_upload(identity: str):
     with app.state.jobs.lock, Session.begin() as db:

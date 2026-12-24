@@ -5,8 +5,9 @@ import {apiUrl,fmt} from './api'
 
 export const palette=['#40d8d9','#6a93fd','#e9aa60','#a598fc','#59ca9f','#ec8190','#85a4bc']
 export const severityColors:Record<string,string>={Informational:'#7393ad',Low:'#43cda5',Medium:'#edb465',High:'#fb866b',Critical:'#f56f88'}
-export const tooltip={contentStyle:{background:'#101e2c',border:'1px solid #2a4255',borderRadius:8,color:'#eef7fb'},labelStyle:{color:'#d7e5ef'},itemStyle:{color:'#d7e5ef'}}
-export const tick={fill:'#8395aa',fontSize:11}
+const chartFont='"Times New Roman", Times, Georgia, serif'
+export const tooltip={contentStyle:{background:'#0b1629',border:'1px solid #355e82',borderRadius:8,color:'#eef7fb',fontFamily:chartFont},labelStyle:{color:'#d7e5ef',fontFamily:chartFont},itemStyle:{color:'#d7e5ef',fontFamily:chartFont}}
+export const tick={fill:'#97aec6',fontSize:12,fontFamily:chartFont}
 export function ButtonLink({to,children,primary=false}:{to:string;children:ReactNode;primary?:boolean}){
   return <Link className={'button '+(primary?'primary':'')} to={to}>{children}</Link>
 }

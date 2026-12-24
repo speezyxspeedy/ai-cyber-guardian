@@ -93,10 +93,11 @@ export function Traffic(){
     catch(e){setError((e as Error).message)}
   }
   return <>
-    <PageTitle title="Traffic Monitor" description="Search and investigate saved network-flow predictions.">
+    <PageTitle title="Traffic Monitor" description="Search, filter, and inspect saved network-flow predictions across Benign and attack classes.">
       {replay.data&&['Running','Paused'].includes(replay.data.status)&&<button className="button" onClick={toggleReplay}>{replay.data.status==='Paused'?<Play size={16}/>:<Pause size={16}/>} {replay.data.status==='Paused'?'Resume replay':'Pause replay'}</button>}
       <Download href={'/flows/export'+query(fields)}>Export CSV</Download>
     </PageTitle>
+    <div className="helper-banner"><strong>How to inspect detections:</strong> Filter by severity, attack class, or analysis session, then click <strong>Inspect</strong> on any row to view calibrated probabilities, Integrated Gradients feature explanations, and open an analyst case.</div>
     <ErrorLine error={error||data.error||sessions.error}/>
     <Panel title="Network flows" help={data.data?fmt(data.data.total)+' matching predictions':'Recorded predictions'}>
       <div className="filter-bar">
@@ -135,6 +136,11 @@ export function Lab(){
     try{const fields=new FormData();fields.set('file',file);setUpload(await api<Upload>('/datasets/upload',{method:'POST',body:fields}));refresh()}
     catch(e){setError((e as Error).message)}finally{setBusy(false)}
   }
+  async function loadSample(){
+    setBusy(true);setError('');setJob('');setFile(undefined)
+    try{setUpload(await write<Upload>('/datasets/sample',{}));refresh()}
+    catch(e){setError((e as Error).message)}finally{setBusy(false)}
+  }
   async function analyze(){
     if(!upload)return
     setBusy(true);setError('')
@@ -144,19 +150,23 @@ export function Lab(){
   return <>
     <PageTitle title="Detection Lab" description="Validate a recorded network-flow CSV and analyze it with the loaded TensorFlow model."><ButtonLink to="/traffic">Traffic Monitor <ArrowRight size={15}/></ButtonLink></PageTitle>
     <div className="step-bar" aria-label="Detection workflow steps">
-      <div className={'step-item '+(!file?'is-active':'is-done')}><small>Step 1</small><strong>Select CSV File</strong></div>
-      <div className={'step-item '+(file&&!upload?'is-active':upload?'is-done':'')}><small>Step 2</small><strong>Validate Schema</strong></div>
-      <div className={'step-item '+(upload&&!job?'is-active':job?'is-done':'')}><small>Step 3</small><strong>Run AI Inference</strong></div>
+      <div className={'step-item '+(!file&&!upload?'is-active':'is-done')}><small>Step 1</small><strong>Select or Load CSV</strong></div>
+      <div className={'step-item '+((file&&!upload)?'is-active':upload?'is-done':'')}><small>Step 2</small><strong>Validate Schema</strong></div>
+      <div className={'step-item '+((upload&&!job)?'is-active':job?'is-done':'')}><small>Step 3</small><strong>Run AI Inference</strong></div>
       <div className={'step-item '+(latest.data?.status==='Complete'?'is-done':job?'is-active':'')}><small>Step 4</small><strong>Inspect Detections</strong></div>
     </div>
+    <div className="helper-banner"><strong>Quick testing tip:</strong> Upload a CIC-IDS2017 / WTMC-2021 flow CSV below, or click <strong>Load Demo Sample (500 flows)</strong> to load held-out benchmark traffic immediately and test TensorFlow threat detection.</div>
     <ErrorLine error={error||latest.error}/>
     {health&&!health.model.ready&&<div className="callout"><strong>Model Not Trained.</strong> The lab needs a trained feature schema and model bundle. <Link to="/settings">Check model readiness</Link></div>}
     <div className="section-grid">
       <Panel title="Upload network flows" help={health?'CSV only · Up to '+fmt(health.max_rows)+' rows · '+fmt(health.max_upload_bytes/1048576)+' MB max':'CSV only'}>
         <div className={'dropzone '+(drag?'dragging':'')} onDragOver={e=>{e.preventDefault();setDrag(true)}} onDragLeave={()=>setDrag(false)} onDrop={e=>{e.preventDefault();setDrag(false);choose(e.dataTransfer.files[0])}}>
-          <UploadCloud size={32}/><strong>{file?.name??'Drop a CSV file here'}</strong><p>{file?fmt(file.size/1024)+' KB selected':'Use an authorized recording or a held-out test sample.'}</p>
+          <UploadCloud size={32}/><strong>{file?.name??(upload?upload.filename:'Drop a CSV file here')}</strong><p>{file?fmt(file.size/1024)+' KB selected':upload?fmt(upload.valid)+' validated flows ready':'Use an authorized recording or click Load Demo Sample below.'}</p>
           <input ref={input} type="file" accept=".csv,text/csv" hidden onChange={e=>choose(e.target.files?.[0])}/>
-          <button type="button" className="button" disabled={busy} onClick={()=>input.current?.click()}>Browse files</button>
+          <div className="controls">
+            <button type="button" className="button" disabled={busy} onClick={()=>input.current?.click()}>Browse files</button>
+            <button type="button" className="button" disabled={busy||!health?.model.ready} onClick={loadSample}>Load Demo Sample (500 flows)</button>
+          </div>
         </div>
         <div className="controls"><button className="button primary" disabled={!file||busy||!health?.model.ready} onClick={validate}><FileUp size={16}/>{busy&&!upload?'Validating…':'Validate CSV'}</button>
           <button className="button" disabled={!upload||busy||Boolean(job)} onClick={analyze}><Play size={16}/>Run inference</button></div>

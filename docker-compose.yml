@@ -1,0 +1,13 @@
+services:
+  guardian:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      GUARDIAN_DATABASE_URL: sqlite:///./runtime/guardian.sqlite
+      GUARDIAN_ARTIFACTS: /app/ml/artifacts
+    volumes:
+      - guardian-state:/app/runtime
+      - ./ml/artifacts:/app/ml/artifacts:ro
+volumes:
+  guardian-state:

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ai-cyber-guardian-api
+    runtime: docker
+    plan: standard
+    healthCheckPath: /api/health
+    envVars:
+      - key: TF_CPP_MIN_LOG_LEVEL
+        value: "2"
+      - key: TF_NUM_INTEROP_THREADS
+        value: "2"
+      - key: TF_NUM_INTRAOP_THREADS
+        value: "2"
+      - key: GUARDIAN_ARTIFACTS
+        value: ml/artifacts
+      - key: GUARDIAN_DATABASE_URL
+        value: sqlite:///./runtime/guardian.sqlite
+      - key: GUARDIAN_HOSTS
+        value: "*.onrender.com,localhost,127.0.0.1"
+      - key: GUARDIAN_ALLOW_CROSS_SITE
+        value: "true"
+      - key: GUARDIAN_ORIGINS
+        value: "https://your-firebase-project.web.app,https://your-firebase-project.firebaseapp.com,http://127.0.0.1:5173,http://localhost:5173"
